@@ -52,7 +52,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;
 </style>
 <header class="bar">
   <h1><input id="title" aria-label="Titre du projet" maxlength="80"></h1>
-  <div class="grp"><button class="b" id="homeb">Mes projets</button><span class="chip saved" id="saved" aria-live="polite"></span><span class="chip" id="spec"></span><button class="b" id="newp">Nouveau projet</button></div>
+  <div class="grp"><button class="b" id="homeb">Mes projets</button><button class="b sw helpb" title="Mode d'emploi (?)" aria-label="Mode d'emploi">?</button><span class="chip saved" id="saved" aria-live="polite"></span><span class="chip" id="spec"></span><button class="b" id="newp">Nouveau projet</button></div>
   <div class="grp" role="group" aria-label="Disposition de l'écran" id="lays">
     <button class="b sw" data-l="h" aria-pressed="true" title="Mur en haut, grille en bas" aria-label="Écran partagé horizontal"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M2.5 10h15"/></svg></button>
     <button class="b sw" data-l="v" aria-pressed="false" title="Mur à gauche, grille à droite" aria-label="Écran partagé vertical"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3v14"/></svg></button>
@@ -219,7 +219,7 @@ body.hand #wallin,body.hand #grid{cursor:grab}
 <div id="home" role="dialog" aria-modal="true" aria-labelledby="homet"><div class="hin">
   <h2 id="homet">Mes projets <span class="chip" style="vertical-align:middle;font:600 14px Inter,sans-serif">V3 · animatique et vidéo</span></h2>
   <p class="sub">Les projets sont gardés dans ce navigateur, sur cet appareil. Pour les garder ailleurs ou les rendre, utilisez « Exporter .json ».</p>
-  <div class="acts"><button class="b main" id="hnew">+ Nouveau projet</button><label class="b file">Importer un fichier .json<input type="file" id="himp" accept=".json,application/json" aria-label="Importer un projet .json"></label><button class="b" id="hback" hidden>Revenir au projet en cours</button></div>
+  <div class="acts"><button class="b main" id="hnew">+ Nouveau projet</button><button class="b helpb" title="Mode d'emploi (?)">? Mode d'emploi</button><label class="b file">Importer un fichier .json<input type="file" id="himp" accept=".json,application/json" aria-label="Importer un projet .json"></label><button class="b" id="hback" hidden>Revenir au projet en cours</button></div>
   <div class="plist" id="plist"></div>
 </div></div>
 <style>
@@ -299,6 +299,99 @@ body.hand #wallin,body.hand #grid{cursor:grab}
   <p class="warn" id="aeinfo"></p>
   <div class="act"><button class="b" id="aecancel">Annuler</button><button class="b main" id="aego">Exporter</button></div>
 </div></div>
+<style>
+#help{position:fixed;inset:0;z-index:64;background:rgba(0,0,0,.5);display:none;justify-content:center;align-items:stretch;padding:16px}
+#help .hbox{background:var(--bar);color:var(--ink);border-radius:12px;width:min(820px,100%);display:flex;flex-direction:column;min-height:0;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#help .hhead{display:flex;align-items:center;gap:12px;padding:16px 20px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#help h2{margin:0;font:800 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;flex:1}
+#help nav{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:14px}
+#help nav a{color:var(--pin);text-decoration:none;font-weight:600}
+#help nav a:hover{text-decoration:underline}
+#help .hbody{overflow:auto;padding:4px 20px 24px;min-height:0;font-size:15px;line-height:1.5}
+#help h3{font:800 19px/1.2 Archivo,sans-serif;margin:22px 0 6px}
+#help h4{font:700 15px/1.3 Inter,sans-serif;margin:14px 0 4px}
+#help p{margin:6px 0;max-width:70ch}
+#help ul,#help ol{margin:6px 0;padding-left:22px;max-width:72ch}
+#help li{margin:3px 0}
+#help table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+#help th,#help td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#help th{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#help kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--card);white-space:nowrap}
+</style>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpt"><div class="hbox">
+<div class="hhead"><h2 id="helpt">Mode d'emploi</h2><button class="b" id="helpx" aria-label="Fermer le mode d'emploi">Fermer</button>
+<nav aria-label="Sections"><a href="#h-start">Démarrer</a><a href="#h-draw">Dessiner</a><a href="#h-wall">Mur et grille</a><a href="#h-cam">Notation de caméra</a><a href="#h-anim">Animatique</a><a href="#h-exp">Exports</a><a href="#h-keys">Raccourcis</a></nav></div>
+<div class="hbody" id="helpbody">
+<h3 id="h-start">Démarrer</h3>
+<p>On dessine vite dans de petites cases sur un <b>mur</b>, on itère, puis on range les cases retenues dans la <b>grille</b>, dans l'ordre du film. La grille devient ensuite une animatique.</p>
+<ol><li>À l'ouverture, l'écran <b>Mes projets</b> liste les projets gardés dans ce navigateur. Cliquez sur un projet pour l'ouvrir, ou sur <b>+ Nouveau projet</b>.</li>
+<li>Un nouveau projet demande un titre et un <b>ratio</b> (16:9, 1.85, 2.39, 4:3, 1:1 ou 9:16). Le ratio ne change plus ensuite.</li>
+<li>Le petit côté d'une case fait toujours 216 px (1/5 de 1080), par exemple 384×216 px en 16:9. C'est volontairement petit, pour rester dans l'intention plutôt que le détail.</li>
+<li>Tout est enregistré automatiquement : l'indication <b>Enregistré à …</b> en haut le confirme. Le bouton <b>Mes projets</b> ramène à la liste.</li></ol>
+<p>Les projets restent dans ce navigateur, sur cet appareil. Pour les garder ailleurs ou les rendre, utilisez <b>Exporter .json</b>.</p>
+<h3 id="h-draw">Dessiner</h3>
+<p>On dessine directement dans la case, à la souris, au doigt ou au stylet. La pression du stylet fait varier le trait.</p>
+<ul><li><b>Crayon</b> et <b>Gomme</b> : les deux outils de dessin.</li>
+<li><b>Épaisseurs</b> : 4, 8 ou 16 px (8 par défaut). La gomme est quatre fois plus large.</li>
+<li><b>Couleurs</b> : noir, gris foncé, gris clair et une couleur, rouge par défaut. Le bouton ✎ change cette couleur parmi rouge, jaune, vert, bleu et leurs versions pastel.</li>
+<li><b>Main</b> : glisser pour faire défiler le mur ou la grille, même par-dessus les cases. On peut aussi maintenir Espace, utiliser le bouton du milieu de la souris, ou glisser sur le fond vide.</li>
+<li><b>Affichage</b> : 50 %, 100 % ou 150 %. Cela change seulement la taille à l'écran, pas la résolution des cases.</li>
+<li><b>Stylet seul</b> : sur tablette, ignore la paume et les doigts.</li>
+<li><b>↶ et ↷</b> : annuler et rétablir les traits, les formats de case et les cadres de zoom.</li></ul>
+<h3 id="h-wall">Le mur et la grille</h3>
+<p>Le mur sert à essayer, la grille à décider. Une case se déplace en l'attrapant par <b>sa bande du haut</b>, icônes comprises : un glissement déplace, un simple clic déclenche le bouton.</p>
+<ul><li><b>+ Case</b> ajoute une case vierge sur le mur. ⧉ duplique une case pour tenter une variante.</li>
+<li><b>Vers la grille</b> : glisser la case dans la grille (un trait rouge montre où elle s'insère), ou cliquer sur ↓. ↑ la renvoie sur le mur.</li>
+<li><b>Format</b> : l'icône de forme ouvre les cinq formats : simple, double ou triple, à l'horizontale ou à la verticale. Les limites internes s'affichent en gris.</li>
+<li><b>Colonnes</b> : réglées dans l'en-tête de la grille. Une nouvelle ligne commence toujours sous la case la plus haute de la ligne précédente.</li>
+<li><b>Légende</b> : le champ sous chaque case, pour l'action, le dialogue ou la caméra.</li>
+<li><b>Disposition</b> : les deux boutons en haut placent le mur au-dessus de la grille ou à côté. La barre de séparation se déplace.</li></ul>
+<h4>Sélection multiple</h4>
+<ul><li><b>Maj + clic</b> sur la bande d'une case l'ajoute à la sélection. <b>Maj + glisser</b> sur le fond du mur encadre plusieurs cases. Sur tablette, le bouton <b>Sélection</b> fait la même chose sans clavier.</li>
+<li>Attraper une case sélectionnée déplace tout le groupe, sur le mur ou dans la grille.</li>
+<li>La barre en bas propose <b>Vers la grille</b>, <b>Vers le mur</b>, <b>Dupliquer</b> et <b>Supprimer</b>. Échap désélectionne.</li></ul>
+<h4>Importer des images</h4>
+<ul><li><b>Importer des images</b> crée une case par image sur le mur. On peut aussi glisser des fichiers sur le mur ou la grille, ou coller avec Ctrl+V.</li>
+<li>Une image glissée sur une case existante remplace son contenu.</li>
+<li>L'image remplit la case, recadrée au centre, à la résolution de la case. On peut dessiner par-dessus.</li></ul>
+<h3 id="h-cam">Notation de caméra</h3>
+<p>Deux repères se posent sur une case depuis sa bande du haut. Pendant leur réglage, on ne dessine pas dans la case : on clique sur <b>OK</b>, puis on dessine.</p>
+<ul><li><b>Perspective</b> (icône en éventail) : une ligne d'horizon et des lignes de fuite à 1, 2 ou 3 points, déplaçables même hors de la case. <b>Copier</b> et <b>Coller</b> reportent la même perspective sur un autre plan. Le bouton <b>Guides</b> (touche G) masque ou affiche tous les guides. Ils n'apparaissent jamais dans les exports.</li>
+<li><b>Zoom</b> (icône cadre dans le cadre, cases simples uniquement) : un rectangle au ratio du film, qu'on déplace et redimensionne par ses coins. <b>Zoom avant</b> part de la case entière et finit sur le rectangle ; <b>Zoom arrière</b> fait l'inverse. Le rectangle et ses flèches rouges apparaissent dans les exports, et l'animatique fait le mouvement.</li></ul>
+<h3 id="h-anim">Animatique</h3>
+<p>La grille se lit comme un film : chaque plan a une durée, et la durée totale s'affiche dans l'en-tête de la grille.</p>
+<ul><li><b>Durée</b> : le champ sous chaque case de la grille, en secondes. Les flèches avancent d'une seconde ; on peut taper 2,5 pour une valeur précise.</li>
+<li><b>Mouvement</b> des cases doubles et triples : Pano → ou Pano ← à l'horizontale, Monte ↑ ou Descend ↓ à la verticale, ou Coupes (une coupe par partie de la case).</li>
+<li><b>Lecture</b> ouvre le lecteur en plein écran. La timeline en bas montre un bloc par plan ; on clique ou on glisse dessus pour se déplacer. Commandes : retour au début, plan précédent, lecture/pause, plan suivant, boucle, légendes en sous-titre.</li>
+<li><b>Vidéo…</b> (ou l'icône caméra dans le lecteur) enregistre l'animatique en 720p ou 1080p, avec en option les légendes incrustées et le numéro du plan. L'export se fait en temps réel : gardez l'onglet ouvert et visible. Le fichier est en MP4 ou en WebM selon le navigateur, et sans son.</li></ul>
+<h3 id="h-exp">Exports et sauvegarde</h3>
+<p>Le fichier .json est la seule sauvegarde qui survit à un changement d'appareil ou à l'effacement du navigateur : exportez-le en fin de séance.</p>
+<table><thead><tr><th>Bouton</th><th>Ce qu'il produit</th><th>À quoi il sert</th></tr></thead><tbody>
+<tr><td>Exporter .json</td><td>Le projet complet : dessins, mur, grille, légendes, durées, réglages</td><td>Sauvegarder, rendre, reprendre ailleurs avec Ouvrir ou Importer</td></tr>
+<tr><td>Exporter la planche…</td><td>Un PDF (ou un PNG par page) en A4 ou A3, paysage ou portrait, avec aperçu</td><td>Imprimer, rendre, projeter</td></tr>
+<tr><td>Images et légendes (.zip)</td><td>Une image PNG par plan, numérotée, et un fichier legendes.txt</td><td>Monter dans un logiciel de vidéo</td></tr>
+<tr><td>Vidéo…</td><td>L'animatique en MP4 ou WebM</td><td>Montrer le rythme du film</td></tr>
+<tr><td>After Effects (.zip)</td><td>Les images des plans et un script animatique.jsx, à 24, 25 ou 30 i/s</td><td>Construire la composition dans After Effects : Fichier &gt; Scripts &gt; Exécuter le fichier de script, avec un calque par plan, les panoramiques et les zooms en images clés, un marqueur par légende</td></tr>
+</tbody></table>
+<ul><li><b>Mes projets</b> propose aussi <b>Exporter .json</b> sur chaque ligne, sans ouvrir le projet.</li>
+<li>Chaque version (V1, V2, V3) garde ses propres projets : pour passer de l'une à l'autre, exportez le .json puis importez-le.</li>
+<li>Les exports PDF et .zip demandent une connexion internet pour se charger.</li></ul>
+<h3 id="h-keys">Raccourcis clavier</h3>
+<table><thead><tr><th>Touche</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>B</kbd> / <kbd>E</kbd> / <kbd>H</kbd></td><td>Crayon / Gomme / Main</td></tr>
+<tr><td><kbd>Espace</kbd> maintenu</td><td>Main temporaire</td></tr>
+<tr><td><kbd>N</kbd></td><td>Nouvelle case sur le mur</td></tr>
+<tr><td><kbd>G</kbd></td><td>Afficher ou masquer les guides de perspective</td></tr>
+<tr><td><kbd>?</kbd></td><td>Ouvrir ce mode d'emploi</td></tr>
+<tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Maj+Z</kbd> ou <kbd>Ctrl+Y</kbd></td><td>Annuler / Rétablir</td></tr>
+<tr><td><kbd>Maj</kbd> + clic, <kbd>Maj</kbd> + glisser</td><td>Sélectionner plusieurs cases</td></tr>
+<tr><td><kbd>Ctrl+A</kbd></td><td>Sélectionner toutes les cases du mur</td></tr>
+<tr><td><kbd>Suppr</kbd></td><td>Supprimer la sélection</td></tr>
+<tr><td><kbd>Échap</kbd></td><td>Désélectionner, fermer un panneau ou le lecteur</td></tr>
+<tr><td><kbd>Espace</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Début</kbd> dans le lecteur</td><td>Lecture/pause, plan précédent/suivant, retour au début</td></tr>
+</tbody></table>
+<p>Sur Mac, Ctrl correspond à Cmd.</p>
+</div></div></div>
 <div id="edlg" role="dialog" aria-modal="true" aria-labelledby="edlgt"><div class="box">
   <h3 id="edlgt">Exporter la planche</h3>
   <div class="ewrap"><div class="eset">
@@ -1091,6 +1184,18 @@ $('#vgo').onclick=async()=>{
   VR.raf=requestAnimationFrame(step);
 };
 $('#vstop').onclick=()=>{if(VR){VR.stop=true;try{VR.rec.stop()}catch(_){}}};
+
+/* ---------- mode d'emploi intégré ---------- */
+const helpEl=$('#help');
+function openHelp(){helpEl.style.display='flex';$('#helpbody').scrollTop=0;$('#helpx').focus()}
+function closeHelp(){helpEl.style.display='none'}
+document.querySelectorAll('.helpb').forEach(b=>b.addEventListener('click',openHelp));
+$('#helpx').onclick=closeHelp;
+helpEl.addEventListener('click',e=>{if(e.target===helpEl)closeHelp();const a=e.target.closest('nav a');if(a){e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({block:'start',behavior:'smooth'})}});
+window.addEventListener('keydown',e=>{
+  if(helpEl.style.display==='flex'){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeHelp()}return}
+  if(e.key==='?'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&$('#player').style.display!=='flex'){e.preventDefault();e.stopPropagation();openHelp()}
+},true);
 
 /* ---------- démarrage ---------- */
 const start=async d=>{
